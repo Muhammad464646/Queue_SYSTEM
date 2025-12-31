@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>salom</h1>
+    {% for req in request %}
+    <div class="card">
+        <p><b>№ {{ req.queue_number }}</b></p>
+        <p>Услуга: {{ req.service }}</p>
+        <p>
+            Статус:
+            <span class="{{ req.status }}">
+                {{ req.get_status_display }}
+            </span>
+        </p>
+    </div>
+    {% empty %}
+    <p>Очередь пуста</p>
+    {% endfor %}
+</body>
+
+</html>

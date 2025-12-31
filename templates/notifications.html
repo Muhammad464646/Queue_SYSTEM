@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>🔔 Уведомления</h2>
+
+    {% for note in notifications %}
+    <div class="card">
+        <p>{{ note.text }}</p>
+        <small>{{ note.created_at }}</small>
+    </div>
+    {% empty %}
+    <p>Уведомлений нет</p>
+    {% endfor %}
+</body>
+
+</html>

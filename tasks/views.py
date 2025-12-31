@@ -52,7 +52,7 @@ def create_request(request):
             service=request.POST['service']
         )
         return redirect('my_requests')
-    return render(request, 'create_request.html')
+    return render(request, 'create_requests.html')
 
 
 

@@ -1,23 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
+    <title>Уведомления</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
 
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 24px;
+            font-size: 24px;
+        }
+
+        .notifications-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+            border-left: 4px solid #3498db;
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .card p {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .card small {
+            color: #7f8c8d;
+            font-size: 13px;
+            display: block;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 30px;
+            font-size: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 16px;
+            }
+            h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
 <body>
     <h2>🔔 Уведомления</h2>
 
-    {% for note in notifications %}
-    <div class="card">
-        <p>{{ note.text }}</p>
-        <small>{{ note.created_at }}</small>
+    <div class="notifications-container">
+        {% for note in notifications %}
+        <div class="card">
+            <p>{{ note.text }}</p>
+            <small>{{ note.created_at|date:"d.m.Y H:i" }}</small>
+        </div>
+        {% empty %}
+        <p class="empty-message">Уведомлений нет</p>
+        {% endfor %}
     </div>
-    {% empty %}
-    <p>Уведомлений нет</p>
-    {% endfor %}
 </body>
-
 </html>

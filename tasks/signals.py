@@ -10,14 +10,6 @@ def create_user_profile(sender,instance,created,**kwargs):
         Profile.objects.create(user=instance)
 
 
-
-@receiver(post_save,sender=User)
-def create_user_profile(sender,instance,created,**kwargs):
-    if created:
-        Requsts.objects.create(user=instance)
-
-
-
 @receiver(post_save, sender=Requsts)
 def set_queue_number(sender, instance, created, **kwargs):
     if created and instance.queue_number is None:
@@ -81,18 +73,11 @@ def on_service_start(sender, request, **kwargs):
     request.status = 'active'
     request.save()
 
-@receiver(service_finished)
-def on_service_finish(sender, request, **kwargs):
-    request.status = 'done'
-    request.save()
-
-
 
 @receiver(service_finished)
 def on_service_finish(sender, request, **kwargs):
     request.status = 'done'
     request.save()
-
 
 
 @receiver(post_delete, sender=User)

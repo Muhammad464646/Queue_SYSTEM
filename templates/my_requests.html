@@ -1,26 +1,132 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
+    <title>Мои заявки</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
 
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 24px;
+            font-size: 24px;
+        }
+
+        .requests-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #aaa; /* fallback */
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card.waiting {
+            border-left-color: #f39c12;
+        }
+
+        .card.processing {
+            border-left-color: #3498db;
+        }
+
+        .card.completed {
+            border-left-color: #2ecc71;
+        }
+
+        .card.cancelled {
+            border-left-color: #e74c3c;
+        }
+
+        .card p {
+            margin: 6px 0;
+            font-size: 16px;
+        }
+
+        .card p:first-of-type {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .waiting .status-badge {
+            background-color: #fef0d4;
+            color: #d35400;
+        }
+
+        .processing .status-badge {
+            background-color: #d6eaf8;
+            color: #2980b9;
+        }
+
+        .completed .status-badge {
+            background-color: #d5f5e3;
+            color: #27ae60;
+        }
+
+        .cancelled .status-badge {
+            background-color: #fadbd8;
+            color: #c0392b;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 30px;
+            font-size: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
 <body>
     <h2>👤 Мои заявки</h2>
 
-    {% for req in request %}
-    <div class="card">
-        <p>Очередь № {{ req.queue_number }}</p>
-        <p>Услуга: {{ req.service }}</p>
-        <p class="{{ req.status }}">
-            {{ req.get_status_display }}
-        </p>
+    <div class="requests-container">
+        {% for req in requests %}
+        <div class="card {{ req.status }}">
+            <p>Очередь № {{ req.queue_number }}</p>
+            <p>Услуга: {{ req.service }}</p>
+            <p>
+                <span class="status-badge">{{ req.get_status_display }}</span>
+            </p>
+        </div>
+        {% empty %}
+        <p class="empty-message">У вас нет заявок</p>
+        {% endfor %}
     </div>
-    {% empty %}
-    <p>У вас нет заявок</p>
-    {% endfor %}
 </body>
-
 </html>
